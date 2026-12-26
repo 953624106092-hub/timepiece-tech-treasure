@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Catalogue lives in `src/lib/products.ts` (static data, bundled images); price and cart rules are pure functions in `src/lib/cart-math.ts` with tests in `src/test/`. Why: one place to change prices, and the money maths stays testable.
+- The cart is guest-only client state (`src/lib/cart.tsx`, saved in the browser). Why: there are no accounts or payments yet.
+- The site has a single dark theme defined on `:root` in `src/styles.css`; light sections use the `paper` tokens. Why: the brand is black, white and blue.
